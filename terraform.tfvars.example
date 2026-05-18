@@ -1,0 +1,31 @@
+# ============================================================
+# terraform.tfvars.example
+# ============================================================
+# HOW TO USE:
+#   cp terraform.tfvars.example terraform.tfvars
+#   → Edit the values below
+#   → Run: terraform init && terraform apply
+#
+# ⚠️  Never commit terraform.tfvars to git (it contains secrets).
+#      Add it to .gitignore!
+# ============================================================
+
+# Your GCP Project ID
+project_id = "your-gcp-project-id"
+
+# Region & zone (leave as-is unless you need a different location)
+region = "us-central1"
+zone   = "us-central1-a"
+
+# Short prefix for all resource names
+prefix = "sk-ssl"
+
+# Your domain (for reference in outputs only)
+domain = "santhosh.dpdns.org"
+
+# ─── SSL Certificate ─────────────────────────────────────────
+# fullchain.pem and privkey.pem are already in this folder.
+# The file() function reads them automatically.
+# If your cert files are elsewhere, change the paths below.
+ssl_certificate = file("./fullchain.pem")
+ssl_private_key = file("./privkey.pem")

@@ -1,0 +1,13 @@
+# Terraform state & secrets — never commit these
+terraform.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# SSL cert files (contain private key!)
+privkey.pem
+*.pem
+
+# OS junk
+.DS_Store
